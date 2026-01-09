@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Human Heart – Structure & Function</title>
+
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #0f172a; color: #e5e7eb; }
+    header { padding: 16px 24px; background: #020617; font-size: 22px; font-weight: bold; text-align: center; }
+    .container { display: grid; grid-template-columns: 260px 1fr; height: calc(100vh - 64px); }
+    .sidebar { background: #020617; padding: 16px; overflow-y: auto; }
+    .sidebar h3 { margin-top: 0; color: #38bdf8; }
+    .sidebar a { display: block; padding: 10px 12px; margin: 8px 0; background: #1e293b; color: #e5e7eb; text-decoration: none; border-radius: 10px; transition: 0.3s; }
+    .sidebar a:hover { background: #38bdf8; color: #020617; }
+    .content { padding: 20px; overflow-y: auto; }
+    .card { background: #020617; padding: 20px; border-radius: 16px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+    .heart-image {
+      width: 100%;
+      max-width: 450px;
+      display: block;
+      margin: 15px auto;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<header>Human Heart – Structure & Function</header>
+
+<div class="container">
+  <div class="sidebar">
+    <h3>Heart Parts</h3>
+    <a href="#overview">Overview</a>
+    <a href="#right-atrium">Right Atrium</a>
+    <a href="#left-atrium">Left Atrium</a>
+    <a href="#right-ventricle">Right Ventricle</a>
+    <a href="#left-ventricle">Left Ventricle</a>
+    <a href="#septum">Septum</a>
+    <a href="#tricuspid">Tricuspid Valve</a>
+    <a href="#mitral">Mitral Valve</a>
+    <a href="#pulmonary-valve">Pulmonary Valve</a>
+    <a href="#aortic-valve">Aortic Valve</a>
+    <a href="#aorta">Aorta</a>
+    <a href="#vena-cava">Vena Cava</a>
+    <a href="#pulmonary-artery">Pulmonary Artery</a>
+    <a href="#pulmonary-veins">Pulmonary Veins</a>
+    <a href="#chordae">Chordae Tendineae</a>
+    <a href="#papillary">Papillary Muscles</a>
+    <a href="#coronary">Coronary Arteries</a>
+    <a href="#pericardium">Pericardium</a>
+  </div>
+
+  <div class="content">
+    <div class="card" id="text-content">
+      <h2>Welcome</h2>
+      <p>Click any heart part on the left to read a full, detailed explanation.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const contentData = {
+
+  "overview": {
+    title: "Heart Overview",
+    image: "images/overview.png",
+    text: "The human heart is a muscular organ located slightly to the left of the chest that functions as a pump, circulating blood throughout the body. It has four chambers: two atria on top and two ventricles below. The heart works continuously, beating roughly 70 times per minute, moving oxygen-poor blood to the lungs and oxygen-rich blood to the body. Valves ensure one-way blood flow, preventing backflow. The heart is essential for delivering oxygen and nutrients to tissues while removing carbon dioxide and waste products. Its rhythmic contractions, electrical conduction system, and specialized vessels work together to maintain efficient circulation. The coronary arteries supply oxygen directly to the heart muscle itself, while the pericardium protects and stabilizes it within the chest cavity."
+  },
+
+  "right-atrium": {
+    title: "Right Atrium",
+    image: "images/right-atrium.png",
+    text: "The right atrium is the upper right chamber of the heart that receives deoxygenated blood from the body through the superior and inferior vena cava. Its thin walls allow it to act as a holding chamber without using much force. Once filled, it pushes blood into the right ventricle through the tricuspid valve. The right atrium also contains the sinoatrial (SA) node, the heart’s natural pacemaker, which initiates electrical impulses that coordinate heartbeats. Proper function of the right atrium is vital for smooth blood flow into the ventricle and for maintaining the heart’s rhythm. Dysfunction can cause congestion, reduced oxygen delivery, or arrhythmias."
+  },
+
+  "left-atrium": {
+    title: "Left Atrium",
+    image: "images/left-atrium.png",
+    text: "The left atrium is the upper left chamber that receives oxygen-rich blood from the lungs via the pulmonary veins. It stores the blood briefly before transferring it into the left ventricle through the mitral valve. Although its walls are thin, the left atrium plays a crucial role in maintaining efficient oxygenated blood flow. Its coordinated contraction ensures proper ventricular filling, maximizing the amount of blood pumped to the body. Dysfunction in the left atrium can lead to reduced cardiac output, atrial fibrillation, or pulmonary congestion."
+  },
+
+  "right-ventricle": {
+    title: "Right Ventricle",
+    image: "images/right-ventricle.png",
+    text: "The right ventricle is the lower right chamber responsible for pumping deoxygenated blood to the lungs via the pulmonary artery. Its walls are thicker than the atria but thinner than the left ventricle, as it only needs to pump blood to the nearby lungs. During contraction, the tricuspid valve closes and the pulmonary valve opens, directing blood to the lungs for oxygenation. Proper right ventricular function ensures efficient pulmonary circulation and prevents backflow or congestion. Weakness or failure can cause systemic edema and reduced oxygenation."
+  },
+
+  "left-ventricle": {
+    title: "Left Ventricle",
+    image: "images/left-ventricle.png",
+    text: "The left ventricle is the most muscular chamber, responsible for pumping oxygenated blood to the entire body through the aorta. Its thick walls generate high pressure to overcome systemic resistance. The mitral valve prevents backflow during contraction. Proper left ventricular function is essential for maintaining adequate cardiac output and blood pressure. Dysfunction can result in heart failure, pulmonary congestion, or systemic hypoxia. The left ventricle works in coordination with the left atrium, mitral valve, and aorta to ensure efficient oxygen delivery."
+  },
+
+  "septum": {
+    title: "Septum",
+    image: "images/septum.png",
+    text: "The septum is the thick muscular wall that separates the left and right sides of the heart. It prevents mixing of oxygenated and deoxygenated blood, which is crucial for efficient circulation. The septum also helps maintain proper pressure in each chamber, ensuring that blood flows in the correct direction. Defects in the septum, such as a ventricular septal defect, can reduce oxygen delivery and overload the heart, leading to complications if untreated."
+  },
+
+  "tricuspid": {
+    title: "Tricuspid Valve",
+    image: "images/tricuspid-valve.png",
+    text: "The tricuspid valve is located between the right atrium and right ventricle. It has three leaflets that open to allow blood flow into the ventricle and close during ventricular contraction to prevent backflow. Proper function of the tricuspid valve ensures unidirectional blood flow to the lungs and maintains right ventricular efficiency. Malfunction can cause regurgitation, congestion, and reduced pulmonary circulation."
+  },
+
+  "mitral": {
+    title: "Mitral (Bicuspid) Valve",
+    image: "images/mitral-valve.png",
+    text: "The mitral valve, located between the left atrium and left ventricle, has two leaflets. It opens to allow oxygen-rich blood into the ventricle and closes during contraction to prevent backflow. Coordinated function with the left ventricle ensures efficient systemic circulation. Dysfunction may lead to regurgitation, atrial enlargement, or heart failure."
+  },
+
+  "pulmonary-valve": {
+    title: "Pulmonary Valve",
+    image: "images/pulmonary-valve.png",
+    text: "The pulmonary valve sits between the right ventricle and pulmonary artery. It opens during ventricular contraction, allowing blood to flow to the lungs, and closes to prevent backflow. Proper function ensures efficient pulmonary circulation and protects the right heart from pressure overload. Malfunction can lead to regurgitation or pulmonary hypertension."
+  },
+
+  "aortic-valve": {
+    title: "Aortic Valve",
+    image: "images/aortic-valve.png",
+    text: "The aortic valve lies between the left ventricle and the aorta. It opens to allow oxygen-rich blood into the systemic circulation and closes to prevent backflow into the ventricle. Proper function ensures effective systemic perfusion and maintains left ventricular efficiency. Dysfunction can cause regurgitation, reduced cardiac output, or hypertrophy."
+  },
+
+  "aorta": {
+    title: "Aorta",
+    image: "images/aorta.png",
+    text: "The aorta is the largest artery, carrying oxygenated blood from the left ventricle to the entire body. Its elastic walls allow it to withstand high pressure and maintain continuous blood flow. Branches from the aorta supply blood to the head, arms, and organs. Proper aortic function is critical for systemic circulation and maintaining blood pressure."
+  },
+
+  "vena-cava": {
+    title: "Vena Cava",
+    image: "images/vena-cava.png",
+    text: "The superior and inferior vena cava are large veins that return deoxygenated blood from the body to the right atrium. The superior vena cava drains the upper body, while the inferior vena cava drains the lower body. Proper function is essential for maintaining venous return and cardiac output. Obstruction can cause congestion and reduced circulation."
+  },
+
+  "pulmonary-artery": {
+    title: "Pulmonary Artery",
+    image: "images/pulmonary-artery.png",
+    text: "The pulmonary artery carries deoxygenated blood from the right ventricle to the lungs for oxygenation. It is unique among arteries for transporting oxygen-poor blood. Proper function ensures effective pulmonary circulation and oxygenation of blood. Malfunction can compromise oxygen delivery and strain the right ventricle."
+  },
+
+  "pulmonary-veins": {
+    title: "Pulmonary Veins",
+    image: "images/pulmonary-veins.png",
+    text: "Pulmonary veins carry oxygen-rich blood from the lungs to the left atrium. Unlike most veins, they transport oxygenated blood. Proper function ensures the left atrium receives sufficient blood for systemic circulation. Dysfunction can reduce oxygen delivery and lead to pulmonary congestion or arrhythmias."
+  },
+
+  "chordae": {
+    title: "Chordae Tendineae",
+    image: "images/chordae.png",
+    text: "The chordae tendineae are fibrous cords connecting valve leaflets to papillary muscles. They prevent valve prolapse during ventricular contraction, ensuring one-way blood flow. Their structural integrity is vital for efficient cardiac function. Damage can lead to regurgitation, reduced cardiac output, or heart failure."
+  },
+
+  "papillary": {
+    title: "Papillary Muscles",
+    image: "images/papillary.png",
+    text: "Papillary muscles are small muscles in the ventricles that attach to chordae tendineae. They stabilize atrioventricular valves during contraction, preventing backflow and ensuring proper ventricular ejection. Dysfunction can lead to valve prolapse, regurgitation, and reduced cardiac efficiency."
+  },
+
+  "coronary": {
+    title: "Coronary Arteries",
+    image: "images/coronary.png",
+    text: "The coronary arteries supply oxygen-rich blood directly to the heart muscle. The left coronary artery branches into the LAD and circumflex, while the right coronary artery supplies the right heart. Proper coronary circulation is essential for myocardial oxygenation, electrical conduction, and contraction. Blockage can cause ischemia or myocardial infarction."
+  },
+
+  "pericardium": {
+    title: "Pericardium",
+    image: "images/pericardium.png",
+    text: "The pericardium is a protective double-layered sac surrounding the heart. It provides structural support, reduces friction with pericardial fluid, limits overexpansion, and shields against infection. Proper pericardial function ensures smooth, efficient cardiac motion and protects the heart from mechanical and infectious damage. Disorders can lead to pericarditis or tamponade."
+  }
+
+};
+
+function loadContent() {
+  const hash = window.location.hash.replace("#", "");
+  const data = contentData[hash];
+  const textDiv = document.getElementById("text-content");
+
+  if (data) {
+    textDiv.innerHTML = `
+      <h2>${data.title}</h2>
+      <img src="${data.image}" alt="${data.title}" class="heart-image">
+      <p>${data.text}</p>
+    `;
+  } else {
+    textDiv.innerHTML = `
+      <h2>Welcome</h2>
+      <p>Click any heart part on the left to read a full, detailed explanation.</p>
+    `;
+  }
+}
+
+window.addEventListener("hashchange", loadContent);
+window.addEventListener("load", loadContent);
+</script>
+
+</body>
+</html>
